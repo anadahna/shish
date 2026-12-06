@@ -1,26 +1,42 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #14101f;
+  --panel: #1f1930;
+  --line: #342b4d;
+  --pop: #ff4d6d;
+  --lime: #c6f432;
+  --muted: #a99fc4;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-ink: var(--ink);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-pop: var(--pop);
+  --color-lime: var(--lime);
+  --color-muted: var(--muted);
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-display: var(--font-display);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--ink);
+  color: #f4f0ff;
+}
+
+@utility card {
+  @apply rounded-2xl border border-line bg-panel p-5;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 font-semibold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40;
+}
+@utility btn-pop {
+  @apply btn bg-pop text-white hover:brightness-110;
+}
+@utility btn-lime {
+  @apply btn bg-lime text-ink hover:brightness-105;
+}
+@utility btn-ghost {
+  @apply btn border border-line text-muted hover:border-muted hover:text-white;
 }
